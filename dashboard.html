@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | JobTrack{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+  <div><h2 class="fw-bold mb-1">Application Dashboard</h2><p class="text-muted mb-0">Monitor your career opportunities.</p></div>
+  <a class="btn btn-primary" href="{{ url_for('add_application') }}">+ Add Application</a>
+</div>
+<div class="row g-3 mb-4">
+  {% for label, value, color in [('Total', counts.total or 0, 'primary'), ('Applied', counts.applied or 0, 'secondary'), ('Interview', counts.interview or 0, 'warning'), ('Selected', counts.selected or 0, 'success'), ('Rejected', counts.rejected or 0, 'danger')] %}
+  <div class="col-6 col-md"><div class="stat-card"><div class="text-muted small">{{ label }}</div><div class="fs-2 fw-bold text-{{ color }}">{{ value }}</div></div></div>
+  {% endfor %}
+</div>
+<form class="row g-2 mb-3" method="GET">
+  <div class="col-md-6"><input class="form-control" name="q" value="{{ search }}" placeholder="Search company or role"></div>
+  <div class="col-md-3">
+    <select class="form-select" name="status">
+      <option value="">All statuses</option>
+      {% for s in ['Applied','Interview','Selected','Rejected'] %}
+      <option value="{{ s }}" {% if selected_status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3 d-flex gap-2"><button class="btn btn-outline-primary flex-grow-1">Filter</button><a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Reset</a></div>
+</form>
+<div class="table-responsive bg-white rounded-3 shadow-sm">
+<table class="table table-hover align-middle mb-0">
+  <thead><tr><th>Company</th><th>Role</th><th>Date</th><th>Status</th><th>Notes</th><th>Actions</th></tr></thead>
+  <tbody>
+  {% for item in applications %}
+    <tr>
+      <td class="fw-semibold">{{ item.company }}</td><td>{{ item.role }}</td><td>{{ item.application_date }}</td>
+      <td><span class="badge status-{{ item.status|lower }}">{{ item.status }}</span></td>
+      <td>{{ item.notes or '—' }}</td>
+      <td class="text-nowrap">
+        <a class="btn btn-sm btn-outline-primary" href="{{ url_for('edit_application', application_id=item.id) }}">Edit</a>
+        <form class="d-inline" method="POST" action="{{ url_for('delete_application', application_id=item.id) }}" onsubmit="return confirm('Delete this application?');">
+          <button class="btn btn-sm btn-outline-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6" class="text-center py-5 text-muted">No applications found. Add your first application!</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+body { background: #f4f7fb; color: #1f2937; min-height: 100vh; }
+.navbar { background: #172554; }
+.hero { color: white; background: linear-gradient(120deg, #1d4ed8, #6d28d9); box-shadow: 0 12px 35px #1e3a8a22; }
+.feature-card, .stat-card, .form-card { background: white; border-radius: 16px; padding: 22px; box-shadow: 0 5px 22px #0f172a0c; height: 100%; }
+.feature-card p { color: #64748b; margin-bottom: 0; }
+.form-card { max-width: 460px; margin: 28px auto; height: auto; }
+.form-card.wide { max-width: 650px; }
+.form-control, .form-select { padding: 11px 12px; }
+.btn-primary { background: #3157d5; border-color: #3157d5; }
+.status-applied { background: #64748b; }
+.status-interview { background: #d97706; }
+.status-selected { background: #15803d; }
+.status-rejected { background: #dc2626; }
+footer { margin-top: 40px; }

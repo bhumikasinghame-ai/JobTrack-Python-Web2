@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} | JobTrack{% endblock %}
+{% block content %}
+<div class="form-card wide">
+  <h2 class="mb-3">{{ page_title }}</h2>
+  <form method="POST">
+    <label class="form-label">Company name *</label>
+    <input class="form-control mb-3" name="company" value="{{ application.company if application else '' }}" required>
+    <label class="form-label">Job / Internship role *</label>
+    <input class="form-control mb-3" name="role" value="{{ application.role if application else '' }}" required>
+    <label class="form-label">Application date *</label>
+    <input class="form-control mb-3" type="date" name="application_date" value="{{ application.application_date if application else '' }}" required>
+    <label class="form-label">Application status</label>
+    <select class="form-select mb-3" name="status">
+      {% for s in ['Applied','Interview','Selected','Rejected'] %}
+      <option value="{{ s }}" {% if application and application.status == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+    <label class="form-label">Notes</label>
+    <textarea class="form-control mb-3" rows="3" name="notes">{{ application.notes if application else '' }}</textarea>
+    <button class="btn btn-primary">Save Application</button>
+    <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">Cancel</a>
+  </form>
+</div>
+{% endblock %}

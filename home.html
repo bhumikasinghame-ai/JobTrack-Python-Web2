@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}JobTrack | Home{% endblock %}
+{% block content %}
+<section class="hero p-5 rounded-4">
+  <div class="row align-items-center">
+    <div class="col-lg-8">
+      <span class="badge text-bg-light mb-3">Career organizer for students</span>
+      <h1 class="display-5 fw-bold">Keep every application on track.</h1>
+      <p class="lead mt-3">A simple dashboard to record internships and jobs, update application status, and stay organized throughout your career journey.</p>
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg mt-2">Get Started</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg mt-2 ms-2">Login</a>
+    </div>
+  </div>
+</section>
+<div class="row g-3 mt-4">
+  <div class="col-md-4"><div class="feature-card"><h5>Manage applications</h5><p>Add, edit and delete job or internship records.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><h5>Track progress</h5><p>Track Applied, Interview, Selected and Rejected statuses.</p></div></div>
+  <div class="col-md-4"><div class="feature-card"><h5>Stay organized</h5><p>Search and filter your application history.</p></div></div>
+</div>
+{% endblock %}
